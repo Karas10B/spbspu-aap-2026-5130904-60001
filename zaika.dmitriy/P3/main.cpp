@@ -92,21 +92,55 @@ int main(int n_of_args, char* args[])
     return 2;
   }
 
-  //if 1
-  int mtx[n * m];
-
-  while (mtxfile >> num)
+  if (args[1] == '1')
   {
-    mtx[size++] = num;
-  }
+    int mtx[n * m];
 
-  if (size != n * m)
+    while (mtxfile >> num)
+    {
+      mtx[size++] = num;
+    }
+
+    if (size != n * m)
+    {
+      std::cerr << "Wrong matrix\n";
+      return 2;
+    }
+
+    std::cout << cntColNsm(n, m, mtx) << "/n" << cntColMax(n, m, mtx) << "\n";
+  }
+  else if (args[1] == '2')
   {
-    std::cerr << "Wrong matrix\n";
-    return 2;
-  }
+    int cap = 2;
+    int* mtx = (int*)malloc(cap * sizeof(int));
 
-  std::cout << int cntColNsm << "/n" << cntColMax << "\n";
+    if (mtx == nullptr)
+    {
+      std::cerr << "Memory lack\n";
+      return 3;
+    }
+
+    while (mtxfile >> num)
+    {
+      if (size == cap)
+      {
+        cap *= 2;
+        mtx = (int*)realloc(mtx, cap * sizeof(int));
+      }
+
+      mtx[size++] = num;
+    }
+
+    if (size != n * m)
+    {
+      std::cerr << "Wrong matrix\n";
+      return 2;
+    }
+
+    std::cout << cntColNsm(n, m, mtx) << "/n" << cntColMax(n, m, mtx) << "\n";
+
+    free(mtx);
+  }
 
   mtxfile.close();
   return 0;
