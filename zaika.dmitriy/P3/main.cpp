@@ -1,7 +1,7 @@
 #include <iostream>
 #include <fstream>
 
-int cntColNsm(int n, int m, const int* mtx)
+int cntColNsm(size_t n, size_t m, const int* mtx)
 {
   int buff = 0;
   int res = m;
@@ -11,7 +11,7 @@ int cntColNsm(int n, int m, const int* mtx)
     buff = mtx[i];
     for (size_t j = 1; j < n; ++j)
     {
-      if (buff = mtx[j * m + 1])
+      if (buff == mtx[j * m + 1])
       {
         res--;
         break;
@@ -24,7 +24,7 @@ int cntColNsm(int n, int m, const int* mtx)
   return res;
 }
 
-int cntColMax(int n, int m, const int* mtx)
+int cntColMax(size_t n, size_t m, const int* mtx)
 {
   int res = (n - 2) * (m - 2);
 
@@ -67,7 +67,7 @@ int main(int n_of_args, char* args[])
     return 1;
   }
 
-  std::ifstream mtxfile(args[2])
+  std::ifstream mtxfile(args[2]);
 
   if (!mtxfile.is_open())
   {
@@ -76,8 +76,8 @@ int main(int n_of_args, char* args[])
   }
 
   int num = 0;
-  int n = 0;
-  int m = 0;
+  size_t n = 0;
+  size_t m = 0;
   size_t size = 0;
 
   if (!(mtxfile >> n))
@@ -94,7 +94,7 @@ int main(int n_of_args, char* args[])
 
   if (args[1][0] == '1' && args[1][1] == '\0')
   {
-    int mtx[n * m];
+    int mtx[10000];
 
     while (mtxfile >> num)
     {
@@ -121,7 +121,7 @@ int main(int n_of_args, char* args[])
   else if (args[1][0] == '2' && args[1][1] == '\0')
   {
     int cap = 2;
-    int* mtx = (int*)malloc(cap * sizeof(int));
+    int* mtx = static_cast<int*> (malloc(cap * sizeof(int)));
 
     if (mtx == nullptr)
     {
@@ -134,7 +134,7 @@ int main(int n_of_args, char* args[])
       if (size == cap)
       {
         cap *= 2;
-        mtx = (int*)realloc(mtx, cap * sizeof(int));
+        mtx = static_cast<int*> (realloc(mtx, cap * sizeof(int)));
       }
 
       mtx[size++] = num;
