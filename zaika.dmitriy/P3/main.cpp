@@ -92,7 +92,7 @@ int main(int n_of_args, char* args[])
     return 2;
   }
 
-  if (args[1] == '1')
+  if (args[1][0] == '1' && args[1][1] == '\0')
   {
     int mtx[n * m];
 
@@ -109,7 +109,7 @@ int main(int n_of_args, char* args[])
 
     std::cout << cntColNsm(n, m, mtx) << "/n" << cntColMax(n, m, mtx) << "\n";
   }
-  else if (args[1] == '2')
+  else if (args[1][0] == '2' && args[1][1] == '\0')
   {
     int cap = 2;
     int* mtx = (int*)malloc(cap * sizeof(int));
@@ -140,6 +140,20 @@ int main(int n_of_args, char* args[])
     std::cout << cntColNsm(n, m, mtx) << "/n" << cntColMax(n, m, mtx) << "\n";
 
     free(mtx);
+  }
+  else
+  {
+    for (size_t i = 0; args[1][i] != '\0'; ++i)
+    {
+      if (!(args[1][i] >= '0' && args[1][i] <= '9') && args[1][0] != '-' && args[1][i] != '.')
+      {
+        std::cerr << "First parametr is not a number\n";
+        return 1;
+      }
+    }
+
+    std::cerr << "First parametr is out of range\n";
+    return 1;
   }
 
   mtxfile.close();
