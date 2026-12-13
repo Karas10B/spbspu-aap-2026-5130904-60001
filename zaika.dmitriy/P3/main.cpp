@@ -71,7 +71,7 @@ int main(int n_of_args, char* args[])
 
   if (!mtxfile.is_open())
   {
-    std::cerr << "File not opened\n";
+    std::cerr << "Input file error\n";
     return 2;
   }
 
@@ -107,7 +107,16 @@ int main(int n_of_args, char* args[])
       return 2;
     }
 
-    std::cout << cntColNsm(n, m, mtx) << "/n" << cntColMax(n, m, mtx) << "\n";
+    std::ofstream resfile(args[3]);
+
+    if (!resfile.is_open())
+    {
+      std::cerr << "Output file error\n";
+      return 2;
+    }
+
+    resfile << cntColNsm(n, m, mtx) << "/n" << cntColMax(n, m, mtx) << "\n";
+    resfile.close();
   }
   else if (args[1][0] == '2' && args[1][1] == '\0')
   {
@@ -137,7 +146,16 @@ int main(int n_of_args, char* args[])
       return 2;
     }
 
-    std::cout << cntColNsm(n, m, mtx) << "/n" << cntColMax(n, m, mtx) << "\n";
+    std::ofstream resfile(args[3]);
+
+    if (!resfile.is_open())
+    {
+      std::cerr << "Output file error\n";
+      return 2;
+    }
+
+    resfile << cntColNsm(n, m, mtx) << "/n" << cntColMax(n, m, mtx) << "\n";
+    resfile.close();
 
     free(mtx);
   }
