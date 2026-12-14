@@ -120,7 +120,7 @@ int main(int n_of_args, char* args[])
   }
   else if (args[1][0] == '2' && args[1][1] == '\0')
   {
-    int cap = 2;
+    size_t cap = 2;
     int* mtx = static_cast<int*> (malloc(cap * sizeof(int)));
 
     if (mtx == nullptr)
