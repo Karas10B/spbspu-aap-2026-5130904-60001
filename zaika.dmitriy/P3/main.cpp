@@ -73,7 +73,8 @@ int main(int n_of_args, char *args[]) {
   }
 
   if (args[1][0] == '1' && args[1][1] == '\0') {
-    int mtx[10000];
+    const size_t SIZE = 10000;
+    int mtx[SIZE];
 
     while (mtxfile >> num) {
       mtx[size++] = num;
