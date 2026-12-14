@@ -123,7 +123,7 @@ int main(int n_of_args, char *args[])
   else if (args[1][0] == '2' && args[1][1] == '\0')
   {
     size_t cap = 2;
-    int *mtx = static_cast<int*>(malloc(cap * sizeof(int)));
+    int *mtx = static_cast< int * >(malloc(cap * sizeof(int)));
 
     if (mtx == nullptr)
     {
@@ -136,7 +136,7 @@ int main(int n_of_args, char *args[])
       if (size == cap)
       {
         cap *= 2;
-        mtx = static_cast<int*>(realloc(mtx, cap * sizeof(int)));
+        mtx = static_cast< int * >(realloc(mtx, cap * sizeof(int)));
       }
 
       mtx[size++] = num;
