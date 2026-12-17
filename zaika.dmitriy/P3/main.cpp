@@ -49,7 +49,7 @@ int main(int n_of_args, char* args[])
   }
 
   int buff = 0;
-  int res = m;
+  int res1 = m;
 
   for (size_t i = 0; i < m; ++i)
   {
@@ -58,7 +58,7 @@ int main(int n_of_args, char* args[])
     {
       if (buff == mtx[j * m + i])
       {
-        res--;
+        res1--;
         break;
       }
 
@@ -66,7 +66,32 @@ int main(int n_of_args, char* args[])
     }
   }
 
-  std::cout << res << "\n";
+  int res2 = (n - 2) * (m - 2);
+
+  for (size_t i = 1; i < n - 1; ++i)
+  {
+    for (size_t j = 1; j < m - 1; ++j)
+    {
+      if (mtx[i * m + j] <= mtx[(i - 1) * m + j])
+      {
+        res2--;
+      }
+      else if (mtx[i * m + j] <= mtx[(i + 1) * m + j])
+      {
+        res2--;
+      }
+      else if (mtx[i * m + j] <= mtx[i * m + j - 1])
+      {
+        res2--;
+      }
+      else if (mtx[i * m + j] <= mtx[i * m + j + 1])
+      {
+        res2--;
+      }
+    }
+  }
+
+  std::cout << res1 << "\n" << res2 << "\n";
 
   mtxfile.close();
   return 0;
