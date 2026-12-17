@@ -1,7 +1,7 @@
 #include <iostream>
 #include <fstream>
 
-int cntColNsm(int n, int m, const int *mtx)
+int cntColNsm(size_t n, size_t m, const int *mtx)
 {
   int buff = 0;
   int res = m;
@@ -24,8 +24,13 @@ int cntColNsm(int n, int m, const int *mtx)
   return res;
 }
 
-int cntColMax(int n, int m, const int *mtx)
+int cntColMax(size_t n, size_t m, const int *mtx)
 {
+  if (n < 3 || m < 3)
+  {
+    return 0;
+  }
+
   int res = (n - 2) * (m - 2);
 
   for (size_t i = 1; i < n - 1; ++i)
@@ -92,8 +97,8 @@ int main(int n_of_args, char* args[])
   }
 
   int num = 0;
-  int n = 0;
-  int m = 0;
+  size_t n = 0;
+  size_t m = 0;
   size_t size = 0;
 
   if (!(mtxfile >> n >> m))
@@ -106,7 +111,7 @@ int main(int n_of_args, char* args[])
   {
     const size_t SIZE = 10000;
     int mtx[SIZE];
-    
+
     while (mtxfile >> num)
     {
       mtx[size++] = num;
@@ -131,7 +136,7 @@ int main(int n_of_args, char* args[])
   }
   else if (args[1][0] == '2' && args[1][1] == '\0')
   {
-    int cap = 2;
+    size_t cap = 2;
     int *mtx = static_cast< int * >(malloc(cap * sizeof(int)));
 
     if (mtx == nullptr)
