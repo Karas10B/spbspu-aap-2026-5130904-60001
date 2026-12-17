@@ -11,13 +11,13 @@ int cntColNsm(size_t n, size_t m, const int *mtx)
     buff = mtx[i];
     for (size_t j = 1; j < n; ++j)
     {
-      if (buff == mtx[j * m + 1])
+      if (buff == mtx[j * m + i])
       {
         res--;
         break;
       }
 
-      buff = mtx[j * m + 1];
+      buff = mtx[j * m + i];
     }
   }
 
@@ -26,6 +26,11 @@ int cntColNsm(size_t n, size_t m, const int *mtx)
 
 int cntColMax(size_t n, size_t m, const int *mtx)
 {
+  if (n < 3 || m < 3)
+  {
+    return 0;
+  }
+
   int res = (n - 2) * (m - 2);
 
   for (size_t i = 1; i < n - 1; ++i)
@@ -48,6 +53,22 @@ int cntColMax(size_t n, size_t m, const int *mtx)
       {
         res--;
       }
+      else if (mtx[i * m + j] <= mtx[(i + 1) * m + j + 1])
+      {
+        res--;
+      }
+      else if (mtx[i * m + j] <= mtx[(i - 1) * m + j - 1])
+      {
+        res--;
+      }
+      else if (mtx[i * m + j] <= mtx[(i - 1) * m + j + 1])
+      {
+        res--;
+      }
+      else if (mtx[i * m + j] <= mtx[(i + 1) * m + j - 1])
+      {
+        res--;
+      }
     }
   }
 
@@ -59,13 +80,13 @@ int main(int n_of_args, char *args[])
   if (n_of_args < 4)
   {
     std::cerr << "Not enough arguments\n";
-    return 2;
+    return 1;
   }
 
   if (n_of_args > 4)
   {
     std::cerr << "Too many arguments\n";
-    return 2;
+    return 1;
   }
 
   std::ifstream mtxfile(args[2]);
@@ -103,7 +124,7 @@ int main(int n_of_args, char *args[])
       mtx[size++] = num;
     }
 
-    if (size != n * m)
+    if (size != n * m || size > SIZE)
     {
       std::cerr << "Wrong matrix\n";
       return 2;
@@ -117,7 +138,7 @@ int main(int n_of_args, char *args[])
       return 2;
     }
 
-    resfile << cntColNsm(n, m, mtx) << "/n" << cntColMax(n, m, mtx) << "\n";
+    resfile << cntColNsm(n, m, mtx) << "\n" << cntColMax(n, m, mtx) << "\n";
     resfile.close();
   }
   else if (args[1][0] == '2' && args[1][1] == '\0')
@@ -144,6 +165,7 @@ int main(int n_of_args, char *args[])
 
     if (size != n * m)
     {
+      free(mtx);
       std::cerr << "Wrong matrix\n";
       return 2;
     }
@@ -156,7 +178,7 @@ int main(int n_of_args, char *args[])
       return 2;
     }
 
-    resfile << cntColNsm(n, m, mtx) << "/n" << cntColMax(n, m, mtx) << "\n";
+    resfile << cntColNsm(n, m, mtx) << "\n" << cntColMax(n, m, mtx) << "\n";
     resfile.close();
 
     free(mtx);
