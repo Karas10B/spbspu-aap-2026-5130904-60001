@@ -1,6 +1,75 @@
 #include <iostream>
 #include <fstream>
 
+int cntColNsm(int n, int m, const int *mtx)
+{
+  int buff = 0;
+  int res = m;
+
+  for (size_t i = 0; i < m; ++i)
+  {
+    buff = mtx[i];
+    for (size_t j = 1; j < n; ++j)
+    {
+      if (buff == mtx[j * m + i])
+      {
+        res--;
+        break;
+      }
+
+      buff = mtx[j * m + i];
+    }
+  }
+
+  return res;
+}
+
+int cntColMax(int n, int m, const int *mtx)
+{
+  int res = (n - 2) * (m - 2);
+
+  for (size_t i = 1; i < n - 1; ++i)
+  {
+    for (size_t j = 1; j < m - 1; ++j)
+    {
+      if (mtx[i * m + j] <= mtx[(i - 1) * m + j])
+      {
+        res--;
+      }
+      else if (mtx[i * m + j] <= mtx[(i + 1) * m + j])
+      {
+        res--;
+      }
+      else if (mtx[i * m + j] <= mtx[i * m + j - 1])
+      {
+        res--;
+      }
+      else if (mtx[i * m + j] <= mtx[i * m + j + 1])
+      {
+        res--;
+      }
+      else if (mtx[i * m + j] <= mtx[(i + 1) * m + j + 1])
+      {
+        res--;
+      }
+      else if (mtx[i * m + j] <= mtx[(i - 1) * m + j - 1])
+      {
+        res--;
+      }
+      else if (mtx[i * m + j] <= mtx[(i - 1) * m + j + 1])
+      {
+        res--;
+      }
+      else if (mtx[i * m + j] <= mtx[(i + 1) * m + j - 1])
+      {
+        res--;
+      }
+    }
+  }
+
+  return res;
+}
+
 int main(int n_of_args, char* args[])
 {
   if (n_of_args < 4)
@@ -47,51 +116,8 @@ int main(int n_of_args, char* args[])
     std::cerr << "Wrong matrix\n";
     return 2;
   }
-
-  int buff = 0;
-  int res1 = m;
-
-  for (size_t i = 0; i < m; ++i)
-  {
-    buff = mtx[i];
-    for (size_t j = 1; j < n; ++j)
-    {
-      if (buff == mtx[j * m + i])
-      {
-        res1--;
-        break;
-      }
-
-      buff = mtx[j * m + i];
-    }
-  }
-
-  int res2 = (n - 2) * (m - 2);
-
-  for (size_t i = 1; i < n - 1; ++i)
-  {
-    for (size_t j = 1; j < m - 1; ++j)
-    {
-      if (mtx[i * m + j] <= mtx[(i - 1) * m + j])
-      {
-        res2--;
-      }
-      else if (mtx[i * m + j] <= mtx[(i + 1) * m + j])
-      {
-        res2--;
-      }
-      else if (mtx[i * m + j] <= mtx[i * m + j - 1])
-      {
-        res2--;
-      }
-      else if (mtx[i * m + j] <= mtx[i * m + j + 1])
-      {
-        res2--;
-      }
-    }
-  }
-
-  std::cout << res1 << "\n" << res2 << "\n";
+  
+  std::cout << cntColNsm(n, m, mtx) << "\n" << cntColMax(n, m, mtx) << "\n";
 
   mtxfile.close();
   return 0;
