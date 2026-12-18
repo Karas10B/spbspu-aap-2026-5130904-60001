@@ -75,7 +75,7 @@ int cntColMax(size_t n, size_t m, const int *mtx)
   return res;
 }
 
-int main(int n_of_args, char* args[])
+int main(int n_of_args, char *args[])
 {
   if (n_of_args < 4)
   {
