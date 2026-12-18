@@ -100,6 +100,7 @@ int main(int n_of_args, char* args[])
   size_t n = 0;
   size_t m = 0;
   size_t size = 0;
+  const size_t SIZE = 10000;
 
   if (!(mtxfile >> n >> m))
   {
@@ -109,7 +110,6 @@ int main(int n_of_args, char* args[])
 
   if (args[1][0] == '1' && args[1][1] == '\0')
   {
-    const size_t SIZE = 10000;
     int mtx[SIZE];
 
     while (mtxfile >> num)
